@@ -1,2 +1,5 @@
-# codeaibc-moiz12-the-aurelle-luxury-hotel
-THE AURELLE Luxury Hotel by Moiz Ur Rehman
+# THE AURELLE Luxury Hotel
+
+Built by **Moiz Ur Rehman** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/moiz12/the-aurelle-luxury-hotel/

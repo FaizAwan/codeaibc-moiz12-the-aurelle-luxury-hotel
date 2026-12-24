@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>THE AURELLE — Luxury Hotel &amp; Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#10231f; --emerald:#0d3b33; --emerald2:#082a24; --brass:#c19a5b; --brass2:#e3c98f;
+ --paper:#f6f1e7; --paper2:#efe7d8; --card:#fffdf8; --muted:#5d6a64; --line:#ddd2bd;
+ --shadow:0 24px 60px rgba(8,42,36,.18);
+}
+@media (prefers-color-scheme:dark){
+ :root{--ink:#ece4d2;--emerald:#0d3b33;--paper:#0a1a16;--paper2:#0e241e;--card:#122b24;--muted:#a9b6ae;--line:#2a443b;--shadow:0 24px 60px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%} a{color:inherit}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--brass);font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 28px;border:1px solid var(--brass);background:var(--brass);color:#1c1507;text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:600;cursor:pointer;transition:.3s}
+.btn:hover{background:transparent;color:var(--brass)}
+.btn.ghost{background:transparent;color:#f3ead6;border-color:rgba(243,234,214,.6)}
+.btn.ghost:hover{border-color:var(--brass2);color:var(--brass2)}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.35s;color:#f3ead6}
+nav.scrolled{background:rgba(8,42,36,.94);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 22px;max-width:1280px;margin:auto}
+.logo{text-decoration:none;text-align:left;line-height:1}
+.logo b{font-family:"Cormorant Garamond",serif;font-size:27px;letter-spacing:.28em;font-weight:600}
+.logo span{display:block;font-size:9px;letter-spacing:.5em;color:var(--brass2);margin-top:3px}
+.nav-links{display:flex;gap:30px}
+.nav-links a{text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;padding:10px 2px;opacity:.92}
+.nav-links a:hover{color:var(--brass2)}
+.nav-cta{border:1px solid var(--brass);padding:11px 22px!important;color:var(--brass2)}
+.burger{display:none;background:none;border:1px solid rgba(243,234,214,.5);color:#f3ead6;width:46px;height:46px;font-size:20px;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#f6efdd;overflow:hidden;background:var(--emerald2)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowzoom 22s ease-out forwards}
+@keyframes slowzoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,26,21,.55),rgba(5,26,21,.05) 40%,rgba(5,26,21,.78) 88%)}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1220px;margin:0 auto;padding:150px 22px 0}
+.stars{color:var(--brass2);letter-spacing:.5em;font-size:15px}
+.hero h1{font-size:clamp(52px,9vw,118px);max-width:9.5ch;margin:14px 0 8px}
+.hero h1 em{color:var(--brass2)}
+.hero p.lead{max-width:52ch;font-size:18px;color:#e9dfc9;margin:10px 0 28px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:56px}
+.side{position:absolute;right:26px;top:50%;z-index:3;writing-mode:vertical-rl;letter-spacing:.55em;font-size:10px;text-transform:uppercase;color:rgba(246,239,221,.75)}
+/* booking bar */
+.bookbar{position:relative;z-index:5;max-width:1150px;margin:-46px auto 0;padding:0 22px}
+.bookbar form{background:var(--card);box-shadow:var(--shadow);border-top:3px solid var(--brass);display:grid;grid-template-columns:.95fr .95fr 1.5fr .8fr auto;overflow:hidden}
+.field{padding:16px 20px;border-right:1px solid var(--line)}
+.field label{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:4px}
+.field input,.field select{width:100%;border:0;background:transparent;color:var(--ink);font:400 16px Jost,sans-serif;min-height:36px;outline:none;color-scheme:light dark}
+.bookbar .go{border:0;background:var(--emerald);color:#f3ead6;padding:0 36px;letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:600;cursor:pointer;min-height:64px}
+.bookbar .go:hover{background:var(--brass);color:#1c1507}
+.book-msg{max-width:1150px;margin:14px auto 0;padding:0 22px}
+.book-msg .slip{display:none;background:var(--emerald);color:#f3ead6;padding:22px 26px;border-left:4px solid var(--brass)}
+.book-msg .slip.show{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.slip h3{font-size:30px;color:var(--brass2)} .slip p{margin:6px 0}
+.slip .row{display:flex;gap:26px;flex-wrap:wrap;margin-top:10px}
+.slip .row div b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;color:#fff}
+.slip .row div span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass2)}
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(38px,5.4vw,62px);max-width:14ch;margin-top:12px}
+.sec-head h2 em{color:var(--brass)}
+.sec-head p{max-width:42ch;color:var(--muted);margin:0}
+.rule{width:64px;height:1px;background:var(--brass);margin:18px 0}
+/* welcome split */
+.welcome{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.welcome .imgs{position:relative}
+.welcome .imgs img.main{width:100%;height:560px;object-fit:cover}
+.welcome .imgs img.small{position:absolute;right:-26px;bottom:-40px;width:46%;height:260px;object-fit:cover;border:10px solid var(--paper)}
+.badge-years{position:absolute;left:-18px;top:34px;background:var(--emerald);color:#f3ead6;padding:18px 22px;text-align:center}
+.badge-years b{font-family:"Cormorant Garamond",serif;font-size:40px;display:block;line-height:1;color:var(--brass2)}
+.badge-years span{font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+.welcome h2{font-size:clamp(38px,5vw,58px);margin-top:12px}.welcome h2 em{color:var(--brass)}
+.welcome p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.stats b{font-family:"Cormorant Garamond",serif;font-size:38px;color:var(--emerald);display:block;line-height:1}
+@media(prefers-color-scheme:dark){.stats b{color:var(--brass2)}}
+.stats span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+/* rooms */
+.rooms-sec{background:var(--emerald2);color:#efe7d3}
+.rooms-sec .sec-head p{color:#b9c6bd}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{background:transparent;border:1px solid rgba(227,201,143,.45);color:#efe7d3;padding:11px 22px;min-height:44px;letter-spacing:.16em;text-transform:uppercase;font-size:11px;cursor:pointer;font-family:Jost}
+.filters button.on{background:var(--brass);color:#1c1507;border-color:var(--brass);font-weight:600}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.room{background:#0e352c;border:1px solid rgba(227,201,143,.18);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.room:hover{transform:translateY(-6px);border-color:var(--brass)}
+.room.hide{display:none}
+.room .ph{position:relative;overflow:hidden}
+.room .ph img{width:100%;height:240px;object-fit:cover;transition:.7s}
+.room:hover .ph img{transform:scale(1.07)}
+.room .tag{position:absolute;top:16px;left:16px;background:rgba(8,42,36,.88);color:var(--brass2);font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:7px 13px}
+.room .bd{padding:26px;display:flex;flex-direction:column;flex:1}
+.room h3{font-size:32px}
+.room .meta{display:flex;gap:16px;flex-wrap:wrap;color:#a9bcae;font-size:13px;margin:10px 0}
+.room p{color:#c3d0c6;font-size:15px;margin:0 0 18px;flex:1}
+.room .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(227,201,143,.2);padding-top:18px;gap:12px}
+.price b{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--brass2)}
+.price span{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a9bcae}
+.room .pick{background:var(--brass);border:0;color:#1c1507;padding:13px 20px;min-height:46px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600;cursor:pointer}
+.room .pick:hover{background:var(--brass2)}
+/* experiences tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:16px 26px;min-height:52px;font:500 13px Jost;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--ink);border-color:var(--brass)}
+.tab-panel{display:none;grid-template-columns:1.15fr .85fr;gap:0;margin-top:0}
+.tab-panel.on{display:grid;animation:rise .5s ease}
+.tab-panel img{width:100%;height:460px;object-fit:cover}
+.tab-txt{background:var(--card);padding:48px;border:1px solid var(--line);border-left:0;display:flex;flex-direction:column;justify-content:center}
+.tab-txt h3{font-size:40px;margin:10px 0}.tab-txt h3 em{color:var(--brass)}
+.tab-txt p{color:var(--muted)}
+.tab-txt ul{list-style:none;padding:0;margin:14px 0 0}
+.tab-txt li{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}
+.tab-txt li b{font-weight:500;color:var(--brass);white-space:nowrap}
+/* amenities strip */
+.amen{background:var(--paper2)}
+.amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.amen-grid div{background:var(--paper);padding:34px 28px}
+.amen-grid svg{width:34px;height:34px;stroke:var(--brass);fill:none;stroke-width:1.4}
+.amen-grid h3{font-size:25px;margin:14px 0 6px}
+.amen-grid p{color:var(--muted);font-size:14px;margin:0}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.gal button{border:0;padding:0;cursor:pointer;overflow:hidden;position:relative;background:var(--emerald2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gal button:hover img{transform:scale(1.08)}
+.gal .wide{grid-column:span 2}.gal .tall{grid-row:span 2}
+.lightbox{position:fixed;inset:0;background:rgba(4,18,15,.94);z-index:90;display:none;place-items:center;padding:24px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:82vh;max-width:94vw;object-fit:contain;border:6px solid #f3ead6}
+.lightbox button{position:absolute;top:20px;right:20px;width:50px;height:50px;border:1px solid var(--brass);background:none;color:var(--brass2);font-size:22px;cursor:pointer}
+/* quotes */
+.quotes{background:var(--emerald);color:#f0e8d4;text-align:center}
+.quotes .big{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4.4vw,46px);font-style:italic;max-width:26ch;margin:22px auto;line-height:1.3;min-height:3.9em}
+.quotes .who{letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--brass2)}
+.qdots{display:flex;gap:10px;justify-content:center;margin-top:30px}
+.qdots button{width:44px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.qdots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--brass2);display:block}
+.qdots button.on i{background:var(--brass2)}
+/* faq + contact */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+details{border-top:1px solid var(--line);padding:6px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 2px;font-family:"Cormorant Garamond",serif;font-size:24px;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-size:26px}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:0 0 18px}
+.contact-card{background:var(--emerald2);color:#efe7d3;padding:44px}
+.contact-card h3{font-size:36px;color:var(--brass2);margin-bottom:8px}
+.contact-card p{color:#b9c6bd}
+.contact-card ul{list-style:none;padding:0;margin:24px 0}
+.contact-card li{padding:13px 0;border-top:1px solid rgba(227,201,143,.22);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact-card li span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass2);padding-top:5px}
+footer{background:#061d18;color:#9db3a7;padding:56px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .logo{color:#f3ead6}
+footer a{color:#cfe0d4;text-decoration:none;padding:8px 0;display:inline-block}
+.foot-links{display:flex;gap:44px;flex-wrap:wrap}
+.foot-links div b{display:block;color:var(--brass2);font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.copy{border-top:1px solid rgba(227,201,143,.18);margin-top:38px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:960px){
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(8,42,36,.97);flex-direction:column;padding:14px 22px 22px;gap:4px}
+ .nav-links.open{display:flex}.burger{display:block}
+ .bookbar form{grid-template-columns:1fr 1fr}
+ .field{border-bottom:1px solid var(--line)}
+ .bookbar .go{grid-column:span 2;padding:20px}
+ .welcome,.two,.tab-panel{grid-template-columns:1fr}
+ .welcome .imgs img.main{height:400px}.welcome .imgs img.small{right:8px}
+ .tab-txt{border-left:1px solid var(--line);border-top:0;padding:32px 26px}
+ .tab-panel img{height:300px}
+ .rooms{grid-template-columns:1fr}
+ .amen-grid{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+ section{padding:66px 0}
+ .side{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+ <div class="nav-in">
+  <a class="logo" href="#top"><b>AURELLE</b><span>HOTEL · SPA · EST. 1998</span></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#rooms">Rooms &amp; Suites</a><a href="#experiences">Experiences</a>
+   <a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+   <a class="nav-cta" href="#book">Reserve</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <img class="bg" src="assets/img1.jpg" alt="Infinity pool of The Aurelle at sunset overlooking the sea"/>
+ <div class="side">Five Star · Seaside · Since 1998</div>
+ <div class="hero-in">
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <h1>Where the sea <em>slows down</em> for you</h1>
+  <p class="lead">A five-star sanctuary of quiet courtyards, candle-lit dining and suites that open straight onto the horizon. Check in once — the rest is taken care of.</p>
+  <div class="hero-ctas">
+   <a class="btn" href="#book">Reserve your stay</a>
+   <a class="btn ghost" href="#rooms">Explore suites ↓</a>
+  </div>
+ </div>
+</header>
+
+<div class="bookbar" id="book">
+ <form id="bookForm">
+  <div class="field"><label for="checkin">Check-in</label><input type="date" id="checkin" required/></div>
+  <div class="field"><label for="checkout">Check-out</label><input type="date" id="checkout" required/></div>
+  <div class="field"><label for="roomSel">Room</label>
+   <select id="roomSel">
+    <option value="deluxe">Deluxe King — Rs 28,500</option>
+    <option value="suite" selected>Panorama Suite — Rs 46,000</option>
+    <option value="villa">Aurelle Villa — Rs 95,000</option>
+   </select></div>
+  <div class="field"><label for="guests">Guests</label>
+   <select id="guests"><option>1 Guest</option><option selected>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5+ Guests</option></select></div>
+  <button class="go" type="submit">Check<br/>availability</button>
+ </form>
+</div>
+<div class="book-msg"><div class="slip" id="slip" role="status"></div></div>
+
+<section>
+ <div class="wrap welcome">
+  <div class="imgs reveal">
+   <img class="main" src="assets/img2.jpg" alt="Elegant suite interior with king bed and city view"/>
+   <img class="small" src="assets/img3.jpg" alt="Indoor spa pool with loungers"/>
+   <div class="badge-years"><b>27</b><span>Years of<br/>hospitality</span></div>
+  </div>
+  <div class="reveal">
+   <div class="eyebrow">Welcome to The Aurelle</div>
+   <h2>An address written in <em>brass &amp; sea-light</em></h2>
+   <div class="rule"></div>
+   <p>Behind our emerald doors, mornings begin with cardamom coffee on the terrace and evenings end under a sky the colour of old gold. Every corridor, every cushion, every quiet knock at your door has been rehearsed for twenty-seven years.</p>
+   <p>Whether you arrive for a wedding, a boardroom, or simply to disappear for a weekend — our concierge keeps one promise: you will not have to ask twice.</p>
+   <div class="stats">
+    <div><b data-count="184">0</b><span>Rooms &amp; suites</span></div>
+    <div><b data-count="4">0</b><span>Restaurants &amp; bars</span></div>
+    <div><b data-count="98">0</b><span>% guests return</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="rooms-sec" id="rooms">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div><div class="eyebrow">Stay</div><h2>Rooms &amp; <em>suites</em></h2></div>
+   <p>Hand-stitched linen, marble rain showers and a balcony on every key. Pick a room and we will hold it while you choose your dates above.</p>
+  </div>
+  <div class="filters" id="filters">
+   <button class="on" data-f="all">All rooms</button>
+   <button data-f="sea">Sea view</button>
+   <button data-f="family">Family</button>
+   <button data-f="signature">Signature</button>
+  </div>
+  <div class="rooms">
+   <article class="room reveal" data-cat="sea">
+    <div class="ph"><img src="assets/img4.jpg" alt="Deluxe King room with balcony over the city"/><span class="tag">Sea view</span></div>
+    <div class="bd"><h3>Deluxe King</h3>
+     <div class="meta"><span>42 m²</span><span>King bed</span><span>2 guests</span><span>Balcony</span></div>
+     <p>Floor-to-ceiling glass, a writing desk by the window and the sound of the tide as your alarm clock.</p>
+     <div class="foot"><div class="price"><b>Rs 28,500</b><span>per night</span></div>
+     <button class="pick" data-room="deluxe">Reserve</button></div></div>
+   </article>
+   <article class="room reveal" data-cat="sea signature">
+    <div class="ph"><img src="assets/img2.jpg" alt="Panorama Suite with fireplace and lounge"/><span class="tag">Most loved</span></div>
+    <div class="bd"><h3>Panorama Suite</h3>
+     <div class="meta"><span>78 m²</span><span>King + lounge</span><span>3 guests</span><span>Fireplace</span></div>
+     <p>A private lounge, a fireplace for winter evenings and a bath drawn with rose salts on arrival.</p>
+     <div class="foot"><div class="price"><b>Rs 46,000</b><span>per night</span></div>
+     <button class="pick" data-room="suite">Reserve</button></div></div>
+   </article>
+   <article class="room reveal" data-cat="family signature">
+    <div class="ph"><img src="assets/img5.jpg" alt="Aurelle Villa bedroom with sitting area"/><span class="tag">Signature</span></div>
+    <div class="bd"><h3>Aurelle Villa</h3>
+     <div class="meta"><span>160 m²</span><span>2 bedrooms</span><span>5 guests</span><span>Private pool</span></div>
+     <p>Your own courtyard pool, a dedicated butler and breakfast served whenever the family wakes.</p>
+     <div class="foot"><div class="price"><b>Rs 95,000</b><span>per night</span></div>
+     <button class="pick" data-room="villa">Reserve</button></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="experiences">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div><div class="eyebrow">Experiences</div><h2>Days, <em>beautifully</em> arranged</h2></div>
+   <p>Three signatures of the house — taste, restore, celebrate. Tap through and plan your hours with us.</p>
+  </div>
+  <div class="tabs" id="tabs">
+   <button class="on" data-t="dine">Fine Dining</button>
+   <button data-t="spa">Spa &amp; Pool</button>
+   <button data-t="events">Weddings &amp; Events</button>
+  </div>
+  <div class="tab-panel on" data-p="dine">
+   <img src="assets/img6.jpg" alt="Candle-lit fine dining hall with chandeliers"/>
+   <div class="tab-txt"><div class="eyebrow">La Table d'Or</div><h3>Dinner under <em>crystal light</em></h3>
+    <p>Our chef's tasting menu travels from the harbour to the highlands in seven courses, paired by our sommelier.</p>
+    <ul><li>Seven-course tasting <b>Rs 14,500</b></li><li>Weekend brunch <b>Rs 6,800</b></li><li>Private chef's table <b>On request</b></li></ul>
+   </div>
+  </div>
+  <div class="tab-panel" data-p="spa">
+   <img src="assets/img3.jpg" alt="Serene indoor spa pool"/>
+   <div class="tab-txt"><div class="eyebrow">Aurelle Spa</div><h3>Warm stone, <em>quiet water</em></h3>
+    <p>Heated indoor pool, hammam and treatment rooms scented with neroli. Arrive an hour early — the tea ritual is on us.</p>
+    <ul><li>Signature massage · 60 min <b>Rs 9,500</b></li><li>Hammam ritual <b>Rs 7,200</b></li><li>Pool &amp; sauna day pass <b>Rs 4,000</b></li></ul>
+   </div>
+  </div>
+  <div class="tab-panel" data-p="events">
+   <img src="assets/img1.jpg" alt="Poolside terrace set for an evening celebration"/>
+   <div class="tab-txt"><div class="eyebrow">The Grand Terrace</div><h3>Weddings by <em>the water</em></h3>
+    <p>Four hundred guests, one sunset. Our events team handles flowers, music and the last dance — you handle the vows.</p>
+    <ul><li>Terrace wedding · 400 guests <b>From Rs 850,000</b></li><li>Ballroom gala <b>From Rs 420,000</b></li><li>Boardroom · 20 seats <b>Rs 65,000 / day</b></li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="amen" style="padding-top:0;background:transparent">
+ <div class="wrap">
+  <div class="amen-grid reveal">
+   <div><svg viewBox="0 0 24 24"><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 6 0M7 13V5a2 2 0 0 1 4 0M14 13V7a2 2 0 0 1 4 0"/></svg>
+    <h3>Infinity Pool</h3><p>Heated, salt-water, open 6am–10pm with cabana service.</p></div>
+   <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <h3>24h Concierge</h3><p>Airport cars, late suppers, impossible tickets — one call.</p></div>
+   <div><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg>
+    <h3>Valet &amp; Parking</h3><p>Complimentary valet and secure covered parking.</p></div>
+   <div><svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+    <h3>Fast Wi-Fi</h3><p>Fibre in every room, quiet work lounge on the mezzanine.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="gallery" style="padding-top:20px">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <div><div class="eyebrow">Gallery</div><h2>Postcards from <em>the house</em></h2></div>
+   <p>Tap any photograph to view it full-screen.</p>
+  </div>
+  <div class="gal reveal" id="gal">
+   <button class="wide tall"><img src="assets/img1.jpg" alt="Infinity pool at sunset"/></button>
+   <button><img src="assets/img4.jpg" alt="Deluxe King room"/></button>
+   <button><img src="assets/img6.jpg" alt="Fine dining hall"/></button>
+   <button><img src="assets/img3.jpg" alt="Spa pool"/></button>
+   <button><img src="assets/img5.jpg" alt="Villa bedroom"/></button>
+   <button class="wide"><img src="assets/img2.jpg" alt="Panorama Suite lounge"/></button>
+  </div>
+ </div>
+</section>
+
+<section class="quotes">
+ <div class="wrap reveal">
+  <div class="eyebrow">Guest book</div>
+  <p class="big" id="quoteText"></p>
+  <div class="who" id="quoteWho"></div>
+  <div class="qdots" id="qdots"></div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap two">
+  <div class="reveal">
+   <div class="eyebrow">Good to know</div>
+   <h2 class="serif" style="font-size:clamp(36px,4.6vw,54px);margin:12px 0 30px">Questions, <em style="color:var(--brass)">answered</em></h2>
+   <details><summary>What time is check-in?</summary><p>Rooms are ready from 2:00 pm; check-out is 12:00 noon. Early arrival? Leave your bags with concierge and take the pool — we will call when your key is ready.</p></details>
+   <details><summary>Is breakfast included?</summary><p>Every rate includes our terrace breakfast for two — fresh breads, eggs any style, seasonal fruit and cardamom coffee.</p></details>
+   <details><summary>Can I cancel free of charge?</summary><p>Yes — cancel up to 48 hours before arrival for a full refund. Villa bookings up to 7 days.</p></details>
+   <details><summary>Do you host weddings?</summary><p>The Grand Terrace hosts up to 400 guests and the ballroom 250. Our events team replies within one working day with dates and menus.</p></details>
+  </div>
+  <div class="contact-card reveal">
+   <h3>Find us by the sea</h3>
+   <p>One boulevard, one turning, and the sound of water. Valet meets you at the emerald doors.</p>
+   <ul>
+    <li><span>Address</span><b>1 Aurelle Boulevard, Seaside</b></li>
+    <li><span>Reservations</span><b>+92 300 123 4567</b></li>
+    <li><span>Email</span><b>stay@aurelle.example</b></li>
+    <li><span>Front desk</span><b>Open 24 hours</b></li>
+   </ul>
+   <a class="btn" href="#book">Reserve your stay</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <a class="logo" href="#top"><b>AURELLE</b><span>HOTEL · SPA · EST. 1998</span></a>
+   <div class="foot-links">
+    <div><b>Stay</b><a href="#rooms">Rooms &amp; Suites</a><br/><a href="#book">Reservations</a><br/><a href="#gallery">Gallery</a></div>
+    <div><b>House</b><a href="#experiences">Dining</a><br/><a href="#experiences">Spa &amp; Pool</a><br/><a href="#contact">Contact</a></div>
+   </div>
+  </div>
+  <div class="copy"><span>© 2026 The Aurelle Hotel &amp; Spa</span><span>Check-in 2pm · Check-out 12 noon</span></div>
+ </div>
+</footer>
+
+<div class="lightbox" id="lightbox"><button id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt="Gallery photograph enlarged"/></div>
+
+<script>
+var nav=document.getElementById('nav');
+addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40)},{passive:true});
+var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.onclick=function(){links.classList.toggle('open')};
+links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
+
+/* booking */
+var PRICES={deluxe:{name:'Deluxe King',rate:28500},suite:{name:'Panorama Suite',rate:46000},villa:{name:'Aurelle Villa',rate:95000}};
+var ci=document.getElementById('checkin'),co=document.getElementById('checkout');
+function iso(d){return d.toISOString().slice(0,10)}
+var today=new Date(),plus=function(n){var d=new Date(today);d.setDate(d.getDate()+n);return d};
+ci.min=iso(today);ci.value=iso(plus(7));co.min=iso(plus(1));co.value=iso(plus(9));
+ci.onchange=function(){var d=new Date(ci.value);d.setDate(d.getDate()+1);co.min=iso(d);if(co.value<=ci.value)co.value=iso(d)};
+function money(n){return 'Rs '+n.toLocaleString('en-PK')}
+document.getElementById('bookForm').onsubmit=function(e){
+ e.preventDefault();
+ var nights=Math.round((new Date(co.value)-new Date(ci.value))/864e5);
+ var slip=document.getElementById('slip');
+ if(!(nights>0)){slip.className='slip show';slip.innerHTML='<h3>One small thing…</h3><p>Check-out must fall after check-in. Adjust the dates and try again.</p>';return}
+ var r=PRICES[document.getElementById('roomSel').value];
+ var guests=document.getElementById('guests').value;
+ var total=r.rate*nights,tax=Math.round(total*0.13);
+ var fmt=function(s){return new Date(s+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+ slip.className='slip show';
+ slip.innerHTML='<h3>Good news — '+r.name+' is available</h3>'+
+  '<p>'+fmt(ci.value)+' → '+fmt(co.value)+' · '+guests+' · Breakfast &amp; pool included. Free cancellation up to 48 hours before arrival.</p>'+
+  '<div class="row"><div><b>'+nights+'</b><span>Nights</span></div>'+
+  '<div><b>'+money(r.rate)+'</b><span>Per night</span></div>'+
+  '<div><b>'+money(tax)+'</b><span>Taxes (13%)</span></div>'+
+  '<div><b>'+money(total+tax)+'</b><span>Total to pay at hotel</span></div></div>'+
+  '<p style="margin-top:14px">To confirm, call reservations on <b>+92 300 123 4567</b> and quote <b>AUR-'+Math.floor(1000+Math.random()*9000)+'</b>.</p>';
+ slip.scrollIntoView({behavior:'smooth',block:'center'});
+};
+/* room pick */
+document.querySelectorAll('.pick').forEach(function(b){b.onclick=function(){
+ document.getElementById('roomSel').value=b.dataset.room;
+ document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}});
+/* filters */
+document.getElementById('filters').addEventListener('click',function(e){
+ if(e.target.tagName!=='BUTTON')return;
+ this.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
+ e.target.classList.add('on');
+ var f=e.target.dataset.f;
+ document.querySelectorAll('.room').forEach(function(r){
+  r.classList.toggle('hide',f!=='all'&&r.dataset.cat.indexOf(f)<0)});
+});
+/* tabs */
+document.getElementById('tabs').addEventListener('click',function(e){
+ if(e.target.tagName!=='BUTTON')return;
+ this.querySelectorAll('button').forEach(function(b){b.classList.remove('on')});
+ e.target.classList.add('on');
+ document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.toggle('on',p.dataset.p===e.target.dataset.t)});
+});
+/* gallery */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+document.getElementById('gal').addEventListener('click',function(e){
+ var img=e.target.closest('button')&&e.target.closest('button').querySelector('img');
+ if(img){lbImg.src=img.src;lb.classList.add('open')}
+});
+lb.onclick=function(){lb.classList.remove('open')};
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+/* quotes */
+var QUOTES=[
+ ['“We arrived as guests and left feeling like family. The sunset from our balcony alone was worth the journey.”','Ayesha & Bilal — Panorama Suite'],
+ ['“Quiet, immaculate, and the best breakfast of my life. I have already booked the same room for next spring.”','Daniel R. — Deluxe King'],
+ ['“Our wedding on the terrace felt like a film set. The team thought of things before we did.”','Mahnoor S. — Grand Terrace Wedding']];
+var qi=0,qT=document.getElementById('quoteText'),qW=document.getElementById('quoteWho'),qD=document.getElementById('qdots');
+QUOTES.forEach(function(_,i){var b=document.createElement('button');b.innerHTML='<i></i>';b.setAttribute('aria-label','Review '+(i+1));
+ b.onclick=function(){show(i);reset()};qD.appendChild(b)});
+function show(i){qi=i;qT.textContent=QUOTES[i][0];qW.textContent=QUOTES[i][1];
+ qD.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===i)})}
+var qt;function reset(){clearInterval(qt);qt=setInterval(function(){show((qi+1)%QUOTES.length)},5200)}
+show(0);reset();
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){
+ if(!en.isIntersecting)return;en.target.classList.add('in');
+ en.target.querySelectorAll('[data-count]').forEach(function(el){
+  var end=+el.dataset.count,t0=performance.now();
+  (function tick(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*p)+(p===1&&end===98?'%':'');if(p<1)requestAnimationFrame(tick)})(t0);
+ });
+ io.unobserve(en.target)})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
